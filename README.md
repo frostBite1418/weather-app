@@ -1,3 +1,3 @@
-# template-repository
+# weather-app
 
-Creating a template repository for faster set-ups in making a new website
+Creating a weather app using the Visual Crossing API
