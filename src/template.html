@@ -1,9 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Weather Forecast</title>
   </head>
-  <body></body>
+  <body>
+    <div class="content">
+      <nav>
+        <div class="logo-text">
+          <h1>Weather</h1>
+          <p>Forecast</p>
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            name="temperature-option"
+            id="temperature-option"
+          />
+          <span class="slider round"></span>
+        </label>
+      </nav>
+      <search>
+        <form>
+          <input
+            type="text"
+            name="search-bar"
+            id="search-bar"
+            placeholder="Enter a location (i.e. Philippines)"
+          />
+          <label for="search-bar">Press Enter to search</label>
+        </form>
+      </search>
+      <main>
+        <div class="top">
+          <h1 class="location">Manila</h1>
+          <img src="./clear-day.svg" alt="something" />
+        </div>
+        <div class="bottom">
+          <h1 class="temperature">178.7 C</h1>
+          <div class="other-details">
+            <p class="feels-like">Feels like: 178.7 F</p>
+            <p class="wind-speed">Wind: 8.6 MPH</p>
+            <p class="humidity">Humidity: 67.5%</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
