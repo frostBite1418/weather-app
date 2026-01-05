@@ -61,8 +61,8 @@ nav {
   right: 0;
   bottom: 0;
   background-color: #989898;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
 }
 
 .slider:before {
@@ -73,8 +73,8 @@ nav {
   left: 4px;
   bottom: 4px;
   background-color: white;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
 }
 
 input:checked + .slider {
@@ -136,10 +136,11 @@ main {
 
 .top {
   margin-bottom: 10px;
+  margin-right: 30px;
 }
 
 img {
-  height: 70px;
+  width: 90px;
 }
 
 .location {
