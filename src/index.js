@@ -52,11 +52,23 @@ function PlayWeather() {
       if (!weatherData.ok) {
         throw new Error(`HTTP error! status: ${weatherData.status}`);
       }
-      const weatherJson = weatherData.json();
+      const weatherJson = await weatherData.json();
+
       return weatherJson;
     } catch (error) {
-      console.error("Error fetching data: ", error);
-      throw error;
+      const errorJson = {
+        address: "Search Not Found",
+        days: [
+          {
+            windspeed: 0,
+            temp: 0,
+            feelslike: 0,
+            icon: "none",
+          },
+        ],
+      };
+
+      return errorJson;
     }
   }
 
