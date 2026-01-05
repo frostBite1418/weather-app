@@ -10,7 +10,7 @@ function TemperatureScale() {
   const getTemperature = () => temperature;
 
   const getCelsius = (fahrenheit) => {
-    return (fahrenheit - 32) / 1.8;
+    return ((fahrenheit - 32) / 1.8).toFixed(1);
   };
 
   return {
@@ -22,6 +22,7 @@ function TemperatureScale() {
 
 function PlayWeather() {
   const searchInput = document.querySelector('input[type="text"]');
+  const toggleInput = document.querySelector('input[type="checkbox"]');
   const form = document.querySelector("form");
   const temperatureScale = new TemperatureScale();
 
@@ -71,15 +72,27 @@ function PlayWeather() {
     const unit = temperatureScale.getTemperature();
 
     location.textContent = dataJson.address;
-    temperature.textContent = dataJson["days"][0]["temp"] + " " + unit;
-    feelsLike.textContent =
-      "Feels like: " + dataJson["days"][0]["feelslike"] + " " + unit;
     windSpeed.textContent =
       "Wind: " + dataJson["days"][0]["windspeed"] + " MPH";
     humidity.textContent = "Humidity: " + dataJson["days"][0]["humidity"] + "%";
-    const icon = dataJson["days"][0]["icon"];
+
+    if (unit === "°F") {
+      temperature.textContent = dataJson["days"][0]["temp"] + " " + unit;
+      feelsLike.textContent =
+        "Feels like: " + dataJson["days"][0]["feelslike"] + " " + unit;
+    } else {
+      const temperatureCelsius = temperatureScale.getCelsius(
+        dataJson["days"][0]["temp"]
+      );
+      const feelsLikeCelsius = temperatureScale.getCelsius(
+        dataJson["days"][0]["feelslike"]
+      );
+      temperature.textContent = temperatureCelsius + " " + unit;
+      feelsLike.textContent = "Feels like: " + feelsLikeCelsius + " " + unit;
+    }
 
     // image
+    const icon = dataJson["days"][0]["icon"];
     const loadImage = async (imageName) => {
       try {
         const imageModule = await import(
@@ -99,15 +112,31 @@ function PlayWeather() {
     });
   }
 
+  function displayWeather() {
+    const location = extractSearchInput();
+    resetForm();
+    const weatherJson = getWeather(location);
+    updateDOM(weatherJson);
+  }
+
+  toggleInput.addEventListener("click", () => {
+    temperatureScale.changeTemperature();
+    const location = document.querySelector(".location");
+
+    searchInput.value = location.textContent;
+    displayWeather();
+  });
+
   searchInput.addEventListener("keydown", (event) => {
     if (enterKeyIsUsed(event)) {
-      const location = extractSearchInput();
-      resetForm();
-      const weatherJson = getWeather(location);
-      updateDOM(weatherJson);
+      displayWeather();
       event.preventDefault();
     }
   });
+
+  // initialize the content
+  searchInput.value = "Manila";
+  displayWeather();
 }
 
 const playWeather = new PlayWeather();
